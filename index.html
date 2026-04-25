@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Rocky</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div id="chat-container" class="chat-container hidden">
+            <div class="chat-header">
+                <div class="chat-controls">
+                    <button id="close-btn" class="ctrl-btn red"></button>
+                    <button class="ctrl-btn yellow"></button>
+                    <button class="ctrl-btn green"></button>
+                </div>
+                <div class="chat-title">agent-rocky@openai:~</div>
+                <button id="contacts-toggle" class="contacts-toggle" type="button" title="Configurar contactos">Contacts</button>
+                <select id="voice-select" class="voice-select" title="Seleccionar voz"></select>
+                <button id="voice-toggle" class="voice-toggle" type="button" title="Activar o silenciar voz">Voice: ON</button>
+            </div>
+
+            <div class="chat-body">
+                <div id="chat-log" class="chat-log">
+                    <div class="message system">Welcome to Agent Rocky CLI. Type 'help' to begin.</div>
+                </div>
+
+                <aside id="contacts-panel" class="contacts-panel hidden">
+                    <div class="contacts-panel-header">Auto-reply</div>
+                    <div id="contacts-list" class="contacts-list"></div>
+                </aside>
+            </div>
+
+            <div class="input-area">
+                <span class="prompt-symbol">></span>
+                <input type="text" id="chat-input" placeholder="Ask Rocky something..." autocomplete="off" spellcheck="false" autofocus>
+            </div>
+        </div>
+
+        <div class="sprite-container" id="sprite-container">
+            <div class="speech-bubble hidden" id="speech-bubble"></div>
+            <div class="rocky-sprite stand" id="rocky-sprite"></div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

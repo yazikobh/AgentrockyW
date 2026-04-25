@@ -1,0 +1,377 @@
+:root {
+    --term-bg: rgba(20, 20, 20, 0.95);
+    --term-border: rgba(60, 60, 60, 0.8);
+    --term-text: #e0e0e0;
+    --color-green: #4ade80;
+    --color-cyan: #22d3ee;
+    --color-red: #ef4444;
+    --color-user: #f8fafc;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent !important;
+    overflow: hidden;
+    font-family: 'Fira Code', monospace;
+}
+
+.app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-container {
+    width: 520px;
+    height: 480px;
+    background-color: var(--term-bg);
+    border: 1px solid var(--term-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: bottom center;
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    margin-left: -260px;
+}
+
+.chat-container.hidden {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    pointer-events: none;
+}
+
+.chat-header {
+    height: 40px;
+    background-color: rgba(40, 40, 40, 0.9);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    -webkit-app-region: drag;
+}
+
+.chat-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+.chat-controls {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.ctrl-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.ctrl-btn.red { background-color: #ff5f56; }
+.ctrl-btn.yellow { background-color: #ffbd2e; }
+.ctrl-btn.green { background-color: #27c93f; }
+
+.chat-title {
+    flex: 1;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-left: -20px;
+}
+
+.contacts-toggle,
+.voice-toggle {
+    -webkit-app-region: no-drag;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #d8f8d0;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.contacts-toggle:hover,
+.voice-toggle:hover {
+    background: rgba(74, 222, 128, 0.12);
+    border-color: rgba(74, 222, 128, 0.35);
+}
+
+.contacts-toggle:active,
+.voice-toggle:active {
+    transform: translateY(1px);
+}
+
+.voice-select {
+    -webkit-app-region: no-drag;
+    max-width: 150px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #d8f8d0;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font: inherit;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.voice-select:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.chat-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--term-text);
+}
+
+.contacts-panel {
+    width: 180px;
+    border-left: 1px solid rgba(255,255,255,0.05);
+    background: rgba(10, 10, 10, 0.35);
+    display: flex;
+    flex-direction: column;
+}
+
+.contacts-panel.hidden {
+    display: none;
+}
+
+.contacts-panel-header {
+    padding: 12px 12px 8px;
+    color: #9ca3af;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.contacts-list {
+    overflow-y: auto;
+    padding: 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contacts-empty {
+    color: #888;
+    font-size: 12px;
+    padding: 8px 2px;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+}
+
+.contact-info {
+    min-width: 0;
+}
+
+.contact-name {
+    color: #f3f4f6;
+    font-size: 12px;
+}
+
+.contact-number {
+    color: #9ca3af;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.contact-toggle {
+    width: 16px;
+    height: 16px;
+    accent-color: #4ade80;
+    cursor: pointer;
+}
+
+.chat-log::-webkit-scrollbar,
+.contacts-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-log::-webkit-scrollbar-thumb,
+.contacts-list::-webkit-scrollbar-thumb {
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 3px;
+}
+
+.message {
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.message.system { color: #888; font-style: italic; }
+.message.user { color: var(--color-user); }
+.message.assistant { color: var(--color-green); }
+.message.tool { color: var(--color-cyan); }
+.message.error { color: var(--color-red); }
+
+.user-prefix {
+    color: #a855f7;
+    margin-right: 8px;
+}
+
+.assistant-prefix {
+    color: var(--color-green);
+    margin-right: 8px;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.2);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.prompt-symbol {
+    color: var(--color-cyan);
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+#chat-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.sprite-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.2s ease;
+}
+
+.sprite-container.facing-right .rocky-sprite {
+    transform: scaleX(-1);
+}
+
+.sprite-container:hover .rocky-sprite {
+    transform: scale(1.05);
+}
+
+.sprite-container.facing-right:hover .rocky-sprite {
+    transform: scaleX(-1) scale(1.05);
+}
+
+.speech-bubble {
+    position: absolute;
+    top: -45px;
+    background: white;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px 6px 0;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+}
+
+.speech-bubble.hidden {
+    opacity: 0;
+}
+
+.rocky-sprite {
+    width: 64px;
+    height: 64px;
+    position: relative;
+    image-rendering: pixelated;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url('assets/stand.png');
+    transition: filter 0.3s;
+}
+
+@keyframes bop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes walk-frames {
+    0%, 100% { background-image: url('assets/stand.png'); }
+    25% { background-image: url('assets/walkleft1.png'); }
+    50% { background-image: url('assets/stand.png'); }
+    75% { background-image: url('assets/walkleft2.png'); }
+}
+
+@keyframes jazz-frames {
+    0% { background-image: url('assets/jazz1.png'); }
+    33% { background-image: url('assets/jazz2.png'); }
+    66% { background-image: url('assets/jazz3.png'); }
+    100% { background-image: url('assets/jazz1.png'); }
+}
+
+.rocky-sprite.stand {
+    background-image: url('assets/stand.png');
+    animation: bop 2s infinite ease-in-out;
+}
+
+.rocky-sprite.jazz {
+    animation: jazz-frames 0.5s infinite steps(1);
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.5));
+}
+
+.rocky-sprite.thinking {
+    animation: walk-frames 0.6s infinite steps(1);
+    filter: drop-shadow(0 0 8px rgba(252, 211, 77, 0.5));
+}
